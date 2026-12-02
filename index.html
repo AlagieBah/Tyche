@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><title>Tyche</title><meta name="description" content="Trade the sports moments that matter. Play-money prototype."><meta name="theme-color" content="#0b0c0f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tyche"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta http-equiv="Cache-Control" content="no-cache"><script>(function(){var B="2026-11-24c";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(v&&v.build&&v.build!==B){var q=new URLSearchParams(location.search);if(q.get("b")!==v.build){q.set("b",v.build);location.replace(location.pathname+"?"+q.toString())}}}).catch(function(){})}catch(e){}})();</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><title>Tyche</title><meta name="description" content="Trade the sports moments that matter. Play-money prototype."><meta name="theme-color" content="#0b0c0f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tyche"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta http-equiv="Cache-Control" content="no-cache"><script>(function(){var B="2026-11-25a";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(v&&v.build&&v.build!==B){var q=new URLSearchParams(location.search);if(q.get("b")!==v.build){q.set("b",v.build);location.replace(location.pathname+"?"+q.toString())}}}).catch(function(){})}catch(e){}})();</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3398,6 +3398,158 @@ body:not(.webmode) .w-appbtn.show{display:inline-flex}
 .w-prow:hover .h,.w-prow:hover .nm b{color:var(--w-accent)}
 @media(max-width:1180px){.w-pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 36px}.w-pcol:first-child{grid-column:1/-1}}
 @media(max-width:760px){.w-pgrid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;gap:0 22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.w-pgrid::-webkit-scrollbar{display:none}.w-pcol{scroll-snap-align:start}.w-pcol:first-child{grid-column:auto}}
+/* ---------- Simple view: Back this moment ---------- */
+.w-vt{display:inline-flex;align-items:center;padding:3px;border-radius:999px;background:var(--w-sunk);gap:2px;flex-shrink:0}
+.w-vt button{height:30px;padding:0 13px;border-radius:999px;font-size:13px;font-weight:500;color:var(--w-mute);transition:background .2s,color .2s}
+.w-vt button[aria-pressed="true"]{background:var(--w-surface);color:var(--w-ink);box-shadow:0 0 0 1px var(--w-line),0 1px 4px rgba(0,0,0,.12)}
+.w-vt.big{margin-top:14px}.w-vt.big button{height:44px;padding:0 24px;font-size:15px}
+.w-setbtn{display:none}
+@media(max-width:760px){.w-nav .w-vt{display:none}.w-setbtn{display:inline-flex}}
+.sx,.sxb{display:none}
+.w-simple-only{display:none}.w-simple .w-simple-only{display:inline}.w-simple .w-pro-only{display:none}
+.w-simple .w-thd{display:none}
+.w-simple .w-table{--tcols:minmax(0,1fr) 280px 200px;min-width:0}
+.w-simple .w-tscroll{overflow:visible}
+.w-simple .w-trw>.w-tc:not(.coin):not(.sx):not(.sxb),.w-simple .w-trw .w-tbuy{display:none}
+.w-simple .w-trw{grid-template-rows:auto auto;padding-bottom:14px}
+.w-simple .w-trw .sx{display:flex;grid-column:2;grid-row:1;flex-direction:column;align-items:flex-start;gap:3px;align-self:center;white-space:normal}
+.w-simple .w-trw .sxb{display:flex;grid-column:3;grid-row:1;justify-content:flex-end;align-self:center}
+.w-simple .w-twhy{grid-row:2}
+.sx-ch{font-size:15px;font-weight:600;letter-spacing:-.01em}.sx-ch.u{color:var(--w-up)}.sx-ch.d{color:var(--w-down)}
+.sx-fans{font-size:12.5px;color:var(--w-mute)}
+.sx-hall{display:block;width:100%;max-width:220px;height:3px;border-radius:2px;background:var(--w-sunk);overflow:hidden;margin-top:4px}.sx-hall i{display:block;height:100%;background:#CDAE78;transition:width .6s var(--w-ease)}
+.sx-hp{font-family:var(--w-mono);font-size:10.5px;letter-spacing:.04em;color:var(--w-faint)}
+.w-back{min-height:44px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;background:#F2F2EF;color:#050506;white-space:nowrap;transition:transform .15s var(--w-ease),background .2s}
+.w-back:hover{background:#fff}.w-back:active{transform:scale(.96)}
+.w-back.on{background:transparent;color:var(--w-up);box-shadow:inset 0 0 0 1px currentColor}
+.w-back.hall{background:transparent;color:#CDAE78;box-shadow:inset 0 0 0 1px rgba(205,174,120,.5)}
+.w-simple #wExplore .w-card .w-cdl,.w-simple #wExplore .w-card .w-cf,.w-simple #wExplore .w-card .w-cbar,.w-simple #wExplore .w-card .age{display:none}
+.w-simple #wExplore .w-card .sx{display:flex;flex-direction:column;gap:3px;margin-top:14px}
+.w-simple #wExplore .w-card .sxb{display:flex;margin-top:14px}
+@media(max-width:760px){.w-simple .w-table{--tcols:minmax(0,1fr)}
+  .w-simple .w-tc.coin{position:static;box-shadow:none}
+  .w-simple .w-twhy{position:static;width:auto;padding:0 12px 0 61px}
+  .w-simple .w-trw .sx{grid-column:1;grid-row:3;padding-left:61px;margin-top:10px}
+  .w-simple .w-trw .sxb{grid-column:1;grid-row:4;justify-content:flex-start;padding-left:61px;margin-top:12px}
+  .w-simple .w-tscroll{margin:4px 0 0}}
+/* Simple coin page */
+.w-panel.w-spanel{width:min(760px,100%)}
+.w-sc{padding:36px 40px 40px}
+.w-sct{font-family:var(--w-body);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.035em;margin:12px 52px 0 0;text-wrap:balance;color:var(--w-ink)}
+.w-sstat{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin-top:22px}
+.w-sstat .big{font-size:30px;font-weight:600;letter-spacing:-.03em}.w-sstat .u{color:var(--w-up)}.w-sstat .d{color:var(--w-down)}
+.w-sstat .you{font-size:15px;font-weight:600}
+.w-schart{height:220px;margin-top:14px}.w-schart canvas{display:block;width:100%;height:100%}
+.w-sact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.w-sact .w-btn{min-height:50px;flex:1 1 180px;justify-content:center}.w-sact .w-btn:not(.pri),.w-sbtns .w-btn:not(.pri){box-shadow:inset 0 0 0 1px var(--w-line);color:var(--w-ink)}.w-simple .w-qb{display:none}
+.w-sclosed{flex:1 1 100%;margin:0;color:var(--w-mute);font-size:14px}
+.w-sfacts{display:flex;flex-direction:column;gap:4px;margin:22px 0 6px}.w-sfacts .sx-hall{max-width:none;height:4px}
+.w-sc .w-line{margin-top:24px}.w-sc .w-src{margin-top:18px}
+.w-sproline{margin:26px 0 0;font-size:13px;color:var(--w-mute)}
+.w-linkbtn{font:inherit;color:var(--w-ink);text-decoration:underline;text-underline-offset:3px;background:none;padding:0 2px;min-height:32px}
+@media(max-width:760px){.w-sc{padding:26px 20px 32px}.w-sstat .big{font-size:26px}}
+/* the sheet */
+.w-sheetov{position:fixed;inset:0;z-index:90;background:rgba(8,9,11,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;animation:wsfade .25s ease}
+.w-sheet{position:relative;width:min(440px,100%);max-height:calc(100% - 24px);overflow-y:auto;background:var(--w-surface);color:var(--w-ink);border-radius:22px;padding:26px 22px 22px;box-shadow:var(--w-shadow-lg);animation:wsheet .38s var(--w-ease)}
+@media(max-width:760px){.w-sheetov{align-items:flex-end;padding:0}.w-sheet{width:100%;border-radius:22px 22px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}}
+@keyframes wsheet{from{transform:translateY(28px);opacity:0}}@keyframes wsfade{from{opacity:0}}
+.w-sheetx{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--w-mute)}
+.w-sheetx:hover{color:var(--w-ink)}
+.w-sk{margin:0;font-family:var(--w-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--w-mute)}
+.w-sh{margin:8px 44px 0 0;font-size:21px;font-weight:600;line-height:1.22;letter-spacing:-.02em;text-wrap:balance}
+.w-sheet .w-dstamp{margin-top:8px}
+.w-sq{margin:20px 0 10px;font-size:13.5px;font-weight:500;color:var(--w-ink2)}
+.w-chipsx{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.w-chipsx button{height:50px;border-radius:12px;background:var(--w-sunk);font-size:16px;font-weight:600;color:var(--w-ink2);font-variant-numeric:tabular-nums;transition:transform .15s,background .2s}
+.w-chipsx button:active{transform:scale(.96)}
+.w-chipsx button[aria-pressed="true"]{background:var(--w-ink);color:var(--w-bg)}
+.w-snote{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--w-mute)}.w-snote b{color:var(--w-ink);font-weight:600}
+.w-sgo{width:100%;margin-top:18px;min-height:52px;justify-content:center}.w-sgo:disabled{opacity:.4}
+.w-sok i{display:inline-flex;width:46px;height:46px;border-radius:50%;align-items:center;justify-content:center;background:color-mix(in srgb,var(--w-up) 16%,transparent);color:var(--w-up);font-style:normal;font-size:18px;margin-bottom:6px}
+.w-sbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.w-sbtns .w-btn{min-height:50px;justify-content:center}
+
+/* =====================================================================
+   THE PHONE APP: same tokens and type as the website, dark terminal, brass Hall
+   ===================================================================== */
+body:not(.webmode) #screen>:not(.statusbar):not(.homebar):not(#tapp){display:none!important}
+body:not(.webmode) .screen::after{display:none}
+body:not(.webmode) .screen{background:#050506}
+body:not(.webmode) .statusbar{color:#F2F2EF!important}
+body:not(.webmode) .statusbar [fill="#fff"]{fill:#F2F2EF!important}
+body:not(.webmode) .statusbar [stroke]{stroke:rgba(242,242,239,.4)!important}
+body:not(.webmode) .homebar{background:rgba(242,242,239,.85)!important}
+:where(.tapp) *{box-sizing:border-box}
+:where(.tapp) button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+:where(.tapp) a{color:inherit}
+.tapp :focus-visible{outline:2px solid var(--w-accent,#3BE38A);outline-offset:2px;border-radius:10px}
+.tapp .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.tapp .tkr{font-family:var(--w-mono);font-weight:500;letter-spacing:-.01em}
+.tapp{line-height:1.5;font-feature-settings:"ss01"}
+.tapp{--x-bg:#050506;--w-bg:#050506;--w-surface:#0E0F11;--w-raise:#121316;--w-sunk:#17181B;--w-panel2:#0E0F11;--w-ink:#F2F2EF;--w-ink2:#D6D7DA;--w-mute:#9A9DA4;--w-faint:#7A7D84;--w-line:rgba(255,255,255,.075);--w-chip:#17181B;
+  --w-up:#3BE38A;--w-down:#FF4D6A;--w-upbg:rgba(59,227,138,.13);--w-downbg:rgba(255,77,106,.13);--w-shadow:0 0 0 1px rgba(255,255,255,.05);--w-shadow-lg:0 0 0 1px rgba(255,255,255,.07),0 30px 80px rgba(0,0,0,.6);--w-brass:#CDAE78;
+  --ta-top:54px;--ta-bot:30px;position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:#050506;color:var(--w-ink);font-family:var(--w-body);font-size:15px;color-scheme:dark;-webkit-font-smoothing:antialiased}
+body.bleed .tapp{--ta-top:env(safe-area-inset-top,0px);--ta-bot:env(safe-area-inset-bottom,0px)}
+.tapp button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.ta-top{display:flex;align-items:center;gap:10px;padding:calc(var(--ta-top) + 6px) 16px 10px;box-shadow:inset 0 -1px 0 var(--w-line);flex-shrink:0}
+.ta-logo{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:19px;font-weight:600;letter-spacing:-.03em;color:var(--w-ink)}
+.ta-cash{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}.ta-cash small{font-size:10.5px;color:var(--w-faint)}.ta-cash b{font-size:14px;font-weight:600}
+.ta-ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--w-mute)}.ta-ic:active{background:var(--w-sunk)}
+.ta-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px 16px 28px;scrollbar-width:none}.ta-body::-webkit-scrollbar{display:none}
+.ta-tabs{flex-shrink:0;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:6px 6px calc(var(--ta-bot) + 4px);background:rgba(8,9,11,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.ta-tab{min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:500;color:var(--w-faint);transition:color .2s,transform .15s}
+.ta-tab:active{transform:scale(.92)}.ta-tab[aria-current="page"]{color:var(--w-ink)}.ta-tab[aria-current="page"] svg{color:#3BE38A}
+.ta-plus{justify-self:center;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F2F2EF;color:#050506;box-shadow:0 6px 22px rgba(0,0,0,.5);transition:transform .15s}.ta-plus:active{transform:scale(.92)}
+.ta-h{margin:0;font-size:26px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.ta-h2{margin:0;padding-bottom:10px;font-family:var(--w-mono);font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--w-ink);box-shadow:inset 0 -1px 0 var(--w-ink)}
+.ta-lede{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--w-mute)}
+.ta-note{margin:10px 0 0;font-size:12px;color:var(--w-faint)}
+.ta-sec{margin-top:30px}.ta-sec:first-child{margin-top:0}.ta-sec .ta-h2+.ta-lede{margin:10px 0 4px}
+.tapp .w-pk{letter-spacing:.08em;margin-bottom:0}.ta-pulse{display:grid;grid-auto-flow:column;grid-auto-columns:88%;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -16px 0;padding:0 16px;scroll-padding:0 16px;scrollbar-width:none}.ta-pulse::-webkit-scrollbar{display:none}
+.ta-pp{scroll-snap-align:start;min-width:0}.ta-pp h3{margin:0;padding-bottom:10px;font-family:var(--w-mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--w-mute);box-shadow:inset 0 -1px 0 var(--w-line)}
+.tapp .players .w-prow{grid-template-columns:22px minmax(0,1fr) 48px 70px}
+.ta-rows{list-style:none;margin:0;padding:0}.ta-rows>li{box-shadow:inset 0 -1px 0 var(--w-line)}.ta-rows>li.enter{animation:wpin .5s var(--w-ease) both}
+.ta-row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 12px;padding:16px 0;cursor:pointer;transition:background .2s}
+.ta-row:active{background:rgba(255,255,255,.03)}
+.ta-av{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--sc);background:#111215;box-shadow:inset 2px 0 0 var(--sc),inset 0 0 0 1px rgba(255,255,255,.06)}.ta-av svg{width:16px;height:16px}
+.ta-mid{min-width:0}
+.ta-nm{display:block;font-size:15.5px;font-weight:600;line-height:1.3;letter-spacing:-.015em}
+.ta-mid .w-stamp{margin-top:5px}
+.ta-why{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--w-ink2)}.ta-why.chx{color:var(--w-ink)}.ta-why i{font-style:normal;font-size:9px;vertical-align:1px}.ta-why i.u{color:#3BE38A}.ta-why i.d{color:#FF4D6A}
+.ta-sx{display:flex;flex-direction:column;gap:3px;margin-top:10px}
+.ta-pro{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:13px}.ta-pro b{font-weight:600}.ta-pro .u{color:var(--w-up)}.ta-pro .d{color:var(--w-down)}.ta-pro .ta-fa{color:var(--w-faint);font-size:12px}
+.ta-act{margin-top:12px}
+.ta-empty{margin:16px 0 0;font-size:13.5px;color:var(--w-mute)}
+.ta-q{margin:10px 0 0;font-size:13.5px;color:var(--w-ink2)}
+.ta-chips{display:flex;gap:6px;overflow-x:auto;margin:16px -16px 0;padding:0 16px 2px;scrollbar-width:none}.ta-chips::-webkit-scrollbar{display:none}
+.ta-chips button{flex-shrink:0;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--w-mute);box-shadow:inset 0 0 0 1px var(--w-line)}
+.ta-chips button svg{width:14px;height:14px;color:var(--c)}.ta-chips button[aria-pressed="true"]{color:var(--w-ink);box-shadow:inset 0 0 0 1px var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.ta-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:12px 0 6px;box-shadow:inset 0 -1px 0 var(--w-line)}
+.ta-seg button{min-height:44px;font-size:13.5px;font-weight:500;color:var(--w-mute);box-shadow:inset 0 -2px 0 transparent}.ta-seg button[aria-pressed="true"]{color:var(--w-ink);box-shadow:inset 0 -2px 0 #3BE38A}
+.ta-wallet{margin-top:18px;padding-bottom:20px;box-shadow:inset 0 -1px 0 var(--w-line)}.ta-wallet b{display:block;margin-top:4px;font-size:38px;font-weight:600;letter-spacing:-.04em}
+.ta-k{font-family:var(--w-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--w-mute)}
+.ta-badges{list-style:none;margin:0;padding:0}.ta-badges li{display:flex;flex-direction:column;gap:2px;padding:12px 0;box-shadow:inset 0 -1px 0 var(--w-line)}.ta-badges b{font-size:14.5px;font-weight:600}.ta-badges span{font-size:13px;color:var(--w-mute)}
+/* website pieces inside the app: phone layouts regardless of the browser width */
+.tapp .w-ov{position:absolute;padding:calc(var(--ta-top) + 8px) 0 0;align-items:stretch;background:rgba(5,5,6,.6)}
+.tapp .w-panel{width:100%;border-radius:22px 22px 0 0;min-height:100%;align-self:stretch}
+.tapp .w-panel.w-spanel{width:100%}
+.tapp .w-sc{padding:24px 18px 40px}.tapp .w-sct{font-size:28px}.tapp .w-sstat .big{font-size:26px}
+.tapp .w-split{grid-template-columns:1fr}.tapp .w-left{padding:24px 16px 20px}.tapp .w-right{padding:16px 16px 40px}.tapp .w-h3{font-size:24px;margin-right:48px}
+.tapp .w-tuner{height:330px}
+.tapp .w-lgrid{grid-template-columns:1fr;padding:18px 16px 28px}.tapp .w-lhead{padding:22px 16px 0}
+.tapp .w-sheetov{position:absolute;align-items:flex-end;padding:0}.tapp .w-sheet{width:100%;border-radius:22px 22px 0 0;padding-bottom:calc(22px + var(--ta-bot))}
+.tapp .w-toast{position:absolute;top:calc(var(--ta-top) + 60px)}
+.tapp .w-chts{position:absolute;left:12px;right:12px;bottom:calc(var(--ta-bot) + 76px)}
+.tapp .w-cer{position:absolute}.tapp .w-cerin{padding:calc(var(--ta-top) + 40px) 18px 48px}.tapp .w-cerno{font-size:60px}.tapp .w-certt{font-size:30px}.tapp .w-cerx{position:absolute;top:calc(var(--ta-top) + 6px)}
+.tapp .w-pfacts{grid-template-columns:1fr}
+.tapp .w-hallband{margin:0 -16px;padding:4px 16px 40px;background:none;box-shadow:none;clip-path:none}
+.tapp .w-exhibit,.tapp .w-exhibit.plinth,.tapp .w-plaque2.fnd{grid-template-columns:minmax(0,1fr)}
+.tapp .w-ptitle{font-size:28px}.tapp .w-pno b{font-size:32px}.tapp .w-pcurve canvas{min-height:200px}.tapp .w-pcurve.wide canvas{height:320px}
+.tapp .w-hsub{margin-top:48px}.tapp .w-hsub h3{font-size:22px}
+.tapp .w-crow{grid-template-columns:52px minmax(0,1fr)}.tapp .w-crow canvas{grid-column:1/-1;width:100%}.tapp .w-crow .mini,.tapp .w-crow .ac{grid-column:1/-1}.tapp .w-crow .ac{flex-direction:row;gap:18px}
+.tapp .w-brow{grid-template-columns:32px minmax(0,1fr) 56px}.tapp .w-brow .pr{grid-column:2/-1;grid-row:2}.tapp .w-brow .pc{grid-row:1;grid-column:3}
+.tapp .w-pnext{width:100%}
+.tapp .w-eyeb{margin-top:6px}
+.tapp .w-hlink,.tapp .w-hlink2{min-height:44px}
+
 /* ---------- polish pass (v98) ---------- */
 /* 1. use the width at large sizes: the page column grows from 1280 to 1360 */
 .w-wrap{max-width:1360px}
@@ -3440,9 +3592,11 @@ body:not(.webmode) .w-appbtn.show{display:inline-flex}
     <button class="w-logo w-press" id="wHome" aria-label="Tyche, back to top"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="8" width="4" height="8" rx="1.6" fill="currentColor" opacity=".38"/><rect x="8" y="3" width="4" height="11" rx="1.6" fill="currentColor"/><rect x="14.5" y="6" width="4" height="7" rx="1.6" fill="var(--w-accent)"/></svg>tyche</button>
     <nav class="w-links" aria-label="Sections"><button class="w-press" data-go="wTrend">Trending</button><button class="w-press" data-go="wExplore">Explore</button><button class="w-press" data-go="wHallSec">Hall of Fame</button></nav>
     <label class="w-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="wQ" class="w-qin" type="search" placeholder="Search moments, players, tickers" aria-label="Search coins" autocomplete="off"><kbd>/</kbd></label>
+    <div class="w-vt" role="group" aria-label="View"><button type="button" data-vw="simple" aria-pressed="false">Simple</button><button type="button" data-vw="pro" aria-pressed="false">Pro</button></div>
     <span class="w-cash" title="Play money, not real"><small>Play cash</small><b class="num" id="wCash">$1,000.00</b></span>
     <button class="w-icon w-press" id="wSnd" aria-label="Sound on" title="Sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9a4.2 4.2 0 010 6" class="wv"/><path d="M18.6 6.5a7.8 7.8 0 010 11" class="wv"/></svg></button>
     <button class="w-icon w-press" id="wToApp" hidden aria-label="Open the phone app" title="Phone app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/></svg></button>
+    <button class="w-icon w-press w-setbtn" id="wSet" aria-label="View settings" title="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
     <button class="w-btn pri w-press" id="wLaunch">Launch</button>
   </div></header>
 
@@ -3490,7 +3644,7 @@ body:not(.webmode) .w-appbtn.show{display:inline-flex}
     </section>
 
     <section class="w-sec" id="wExplore">
-      <div class="w-sechead"><div><h2 class="w-h2">Explore coins</h2><p class="w-lede">Every coin on Tyche, trading live. Each candle is a run of trades.</p></div>
+      <div class="w-sechead"><div><h2 class="w-h2">Explore coins</h2><p class="w-lede"><span class="w-pro-only">Every coin on Tyche, trading live. Each candle is a run of trades.</span><span class="w-simple-only">Every sports moment on Tyche, trading live. Back the ones you think matter.</span></p></div>
         <div class="w-xctl"><label class="w-qb" title="Every Buy button on this board spends this much play cash"><b>Quick buy</b> $<input id="wQbIn" type="number" min="1" max="1000" step="1" inputmode="numeric" aria-label="Quick buy amount in play dollars"><span class="w-qpre" id="wQpre"><button data-qbset="10">10</button><button data-qbset="25">25</button><button data-qbset="50">50</button><button data-qbset="100">100</button></span><button class="w-xbtn" data-qbgear aria-label="Quick buy presets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></button></label>
           <button class="w-xbtn on" id="wXfiltBtn" data-xfilt aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter</button>
           <div class="w-vtog" role="group" aria-label="View"><button data-view="grid" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Grid</button><button data-view="table" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Table</button></div></div></div>
@@ -3662,7 +3816,7 @@ function haptic(p,snd){try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}if(
 
 /* ---------- mode: website by default, phone app only on #app ---------- */
 let MODE=null;
-function setMode(m,user){MODE=m;document.body.classList.toggle("webmode",m==="web");$("#wToWeb").classList.toggle("show",m!=="web"&&innerWidth>=760);
+function setMode(m,user){MODE=m;viewInit();if(m==="app")appEnter();document.body.classList.toggle("webmode",m==="web");$("#wToWeb").classList.toggle("show",m!=="web"&&innerWidth>=760);
   if(user){try{localStorage.setItem("clutch-mode",m)}catch(_){}}
   if(m==="web"){render(true);window.scrollTo(0,0)}else{window.dispatchEvent(new Event("resize"))}}
 function pickMode(){return location.hash.toLowerCase()==="#app"?"app":"web"}
@@ -3687,7 +3841,7 @@ function fxLoop(){const cv=$("#wfx"),d=Math.min(2,devicePixelRatio||1);if(cv.wid
   FX.p=FX.p.filter(p=>p.life>0);FX.p.forEach(p=>{p.vy+=.2;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.life-=.022;x.globalAlpha=Math.max(0,p.life);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});x.globalAlpha=1;
   if(FX.p.length)requestAnimationFrame(fxLoop);else{FX.run=false;x.clearRect(0,0,innerWidth,innerHeight)}}
 const elC=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
-function wtoast(t){const el=document.createElement("div");el.className="w-toast";el.textContent=t;$("#web").appendChild(el);setTimeout(()=>el.remove(),2900)}
+function wtoast(t){const el=document.createElement("div");el.className="w-toast";el.textContent=t;uiRoot().appendChild(el);setTimeout(()=>el.remove(),2900)}
 const tagsOf=c=>(c.tags&&c.tags.length?c.tags:c.athlete?[c.athlete]:[]);
 
 /* =====================================================================
@@ -3765,6 +3919,7 @@ const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forE
 function reg(cv,spec){cv._spec=spec;cv._st={};if(!LIVE.has(cv)){LIVE.add(cv);if(io)io.observe(cv);else cv._vis=true}}
 function fit(cv){const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return null;const W2=Math.round(w*d),H2=Math.round(h*d);if(cv.width!==W2||cv.height!==H2){cv.width=W2;cv.height=H2}const x=cv.getContext("2d");x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
 function paint(cv){const sp=cv._spec;if(sp.hide&&sp.hide())return;const f=fit(cv);if(!f)return;const{x,w,h}=f;
+  if(sp.simple){const c2=coin(sp.id);if(c2)drawSimpleLine(x,w,h,c2);return}
   if(sp.brass){drawBrass(x,w,h,coin(sp.id),1,sp);return}
   if(sp.ghost){drawGhost(x,w,h,sp.ghost,{N:sp.N,pt:sp.pt,pb:sp.pb,pl:sp.pl,pr:sp.pr,col:sp.col||TK.mute,a:sp.a});return}
   const c=coin(sp.id);if(!c)return;
@@ -3988,8 +4143,8 @@ function chapTick(){const S0=C&&C.S;if(!S0||!S0.coins)return;const now=Date.now(
     const m=dir==="up"?up:dn,sc=Math.abs(m)*(L.length?2.4:1);if(!best||sc>best.sc)best={c,dir,m,sc}}
   if(best){CHD.last=now;addChapter(best.c,best.dir,best.m,now)}}
 /* the alert: bottom left, away from the trade toasts on the right; at most one every 20 seconds */
-function chapToast(c,q){const now=Date.now();if(MODE!=="web"||document.hidden||now-CHD.toastAt<20000||$("#wCer"))return;CHD.toastAt=now;
-  let box=$("#wChts");if(!box){box=document.createElement("div");box.id="wChts";box.className="w-chts";box.setAttribute("aria-live","polite");$("#web").appendChild(box)}
+function chapToast(c,q){const now=Date.now();if(document.hidden||now-CHD.toastAt<20000||$("#wCer"))return;CHD.toastAt=now;
+  let box=$("#wChts");if(!box){box=document.createElement("div");box.id="wChts";box.className="w-chts";box.setAttribute("aria-live","polite")}if(box.parentNode!==uiRoot())uiRoot().appendChild(box);
   const up=q.dir!=="down",el=document.createElement("button");el.type="button";el.className="w-act w-chtoast";el.dataset.open=c.id;
   el.innerHTML=`<span>New chapter on <span class="tkr">$${esc(c.ticker)}</span>: <i class="${up?"u":"d"}" aria-hidden="true">${up?"▲":"▼"}</i> <b>${esc(q.label)}</b></span>`;el.setAttribute("aria-label",`New chapter on $${c.ticker}: ${up?"up":"down"}, ${q.label}. Open the coin.`);
   box.replaceChildren(el);setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),420)},6500)}
@@ -4070,12 +4225,179 @@ function flipList(ol,items,html){const before=new Map();[...ol.children].forEach
   [...ol.children].forEach(li=>{if(!keep.has(li.dataset.k))li.remove()});
   items.forEach((x,i)=>{let li=[...ol.children].find(e=>e.dataset.k===x.k);const h=html(x,i);if(!li){li=document.createElement("li");li.dataset.k=x.k;li.className="enter"}if(li._h!==h){li._h=h;li.innerHTML=h}if(ol.children[i]!==li)ol.insertBefore(li,ol.children[i]||null)});
   if(reduce())return;[...ol.children].forEach(li=>{const t0=before.get(li.dataset.k);if(t0==null)return;const dy=t0-li.getBoundingClientRect().top;if(Math.abs(dy)>1)li.animate([{transform:`translateY(${dy}px)`},{transform:"none"}],{duration:600,easing:"cubic-bezier(.22,.8,.24,1)"})})}
-function renderPulse(){const N=$("#wPNews");if(!N||MODE!=="web")return;const d=pulseData();
+function renderPulse(tg){tg=tg||{n:"#wPNews",p:"#wPPlayers",s:"#wPSports"};const N=$(tg.n);if(!N||(!tg.app&&MODE!=="web"))return;const d=pulseData();
   flipList(N,d.news,(x)=>`<button type="button" class="w-prow" ${x.n?`data-pq="${esc(x.kw)}"`:`data-launch="${esc(x.trend)}"`}><i class="dot" style="--c:${sportCol(x.sport)}" aria-hidden="true"></i><span class="h">${esc(x.h)}</span><span class="m">${esc(x.sport)} · ${x.n?`${x.n} coin${x.n>1?"s":""} tied`:"No coin yet · launch it"}</span></button>`);
-  flipList($("#wPPlayers"),d.players,(x,i)=>`<button type="button" class="w-prow" data-pq="${esc(x.name)}"><span class="rk num">${String(i+1).padStart(2,"0")}</span><span class="nm"><b>${esc(x.name)}</b><small>${esc(x.sport)} · ${x.coins.length} coin${x.coins.length>1?"s":""}</small></span>${spark(x.sp)}<span class="pc num ${x.ch>=0?"u":"d"}">${pct(x.ch)}<small>1h</small></span></button>`);
-  flipList($("#wPSports"),d.sports,(x)=>`<button type="button" class="w-prow" data-psp="${esc(x.name)}"><span class="nm"><b>${esc(x.name)}</b><small>${x.n} live coin${x.n>1?"s":""}</small></span><span class="bar" aria-hidden="true"><i style="width:${Math.max(3,x.share*100).toFixed(1)}%;background:${sportCol(x.name)}"></i></span><span class="pc num">${Math.round(x.share*100)}%</span></button>`)}
-function pulseFilter(kw){document.querySelectorAll(".w-qin").forEach(i=>i.value=kw);W.q=String(kw).trim().toLowerCase();renderGrid(true);const ex=$("#wExplore");if(ex)ex.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"start"})}
-function pulseSport(sp){const b=document.querySelector(`#wSports [data-sp="${CSS.escape(sp)}"]`);if(b)b.click();const ex=$("#wExplore");if(ex)ex.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"start"})}
+  flipList($(tg.p),d.players,(x,i)=>`<button type="button" class="w-prow" data-pq="${esc(x.name)}"><span class="rk num">${String(i+1).padStart(2,"0")}</span><span class="nm"><b>${esc(x.name)}</b><small>${esc(x.sport)} · ${x.coins.length} coin${x.coins.length>1?"s":""}</small></span>${spark(x.sp)}<span class="pc num ${x.ch>=0?"u":"d"}">${pct(x.ch)}<small>1h</small></span></button>`);
+  flipList($(tg.s),d.sports,(x)=>`<button type="button" class="w-prow" data-psp="${esc(x.name)}"><span class="nm"><b>${esc(x.name)}</b><small>${x.n} live coin${x.n>1?"s":""}</small></span><span class="bar" aria-hidden="true"><i style="width:${Math.max(3,x.share*100).toFixed(1)}%;background:${sportCol(x.name)}"></i></span><span class="pc num">${Math.round(x.share*100)}%</span></button>`)}
+function pulseFilter(kw){if(MODE==="app"){TA.q=String(kw).trim().toLowerCase();TA.sport="All";taGo("explore");return}document.querySelectorAll(".w-qin").forEach(i=>i.value=kw);W.q=String(kw).trim().toLowerCase();renderGrid(true);const ex=$("#wExplore");if(ex)ex.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"start"})}
+function pulseSport(sp){if(MODE==="app"){TA.q="";TA.sport=sp;taGo("explore");return}const b=document.querySelector(`#wSports [data-sp="${CSS.escape(sp)}"]`);if(b)b.click();const ex=$("#wExplore");if(ex)ex.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"start"})}
+/* =====================================================================
+   SIMPLE VIEW: "Back this moment". Fans see the moment, how it's doing in plain words, how many fans
+   back it, how close it is to the Hall, and one button. Pro is the full terminal. Back = buy, Let it go = sell.
+   ===================================================================== */
+const VKEY="tyche-view";
+function viewInit(){if(W.viewSet)return;W.viewSet=true;let v=null;try{v=localStorage.getItem(VKEY)}catch(_){}
+  W.simple=v?v==="simple":(MODE==="app"||innerWidth<760);syncView2()}
+function syncView2(){document.body.classList.toggle("w-simple",!!W.simple);document.querySelectorAll("[data-vw]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.vw==="simple")===!!W.simple)))}
+function setView(simple,user){W.simple=!!simple;if(user){try{localStorage.setItem(VKEY,simple?"simple":"pro")}catch(_){}haptic(6)}syncView2();
+  if(MODE==="web"){renderGrid(true)}else taRender(true);
+  if(W.open&&(MODE==="web"?$("#wOv"):$("#taOv .w-ov"))){const id=W.open;closeOv();openCoin(id)}}
+const young=c=>c.story||Date.now()-c.created<86400000;
+const dayCh=c=>young(c)?C.mcOf(c)/c.hist[0].mc-1:change(c,86400000);
+const chSuf=c=>young(c)?" since launch":" today";
+const fansOf=c=>Object.keys(c.holders||{}).length;
+const fansTxt=n=>`${n.toLocaleString("en-US")} fan${n===1?"":"s"} backing it`;
+const upTxt=(m,suf)=>`${m>=0?"Up":"Down"} ${(Math.abs(m)*100).toFixed(Math.abs(m)<.1?1:0)}%${suf}`;
+const youPct=c=>{const h=c.holders&&c.holders.you;return h&&h.cost?(C.valueOf(c,h.tok)-h.cost)/h.cost:null};
+function simpleBits(c){const m=dayCh(c),p=c.grad?1:C.progOf(c);
+  return`<span class="sx-ch ${m>=0?"u":"d"}">${upTxt(m,chSuf(c))}</span><span class="sx-fans">${fansTxt(fansOf(c))}</span><span class="sx-hall" aria-hidden="true"><i style="width:${(p*100).toFixed(1)}%"></i></span><span class="sx-hp">${c.grad?"In the Hall of Fame":Math.floor(p*100)+"% to the Hall"}</span>`}
+function backBtn(c){if(c.grad)return`<button type="button" class="w-back hall" data-open="${c.id}">In the Hall</button>`;const yp=youPct(c);
+  return yp!=null?`<button type="button" class="w-back on" data-open="${c.id}">Backing · ${pct(yp)}</button>`:`<button type="button" class="w-back" data-back="${c.id}">Back this moment</button>`}
+function fillSimple(el,c){const a=el.querySelector(".sx"),b=el.querySelector(".sxb");if(!a)return;const h1=simpleBits(c),h2=backBtn(c);if(a._h!==h1){a._h=h1;a.innerHTML=h1}if(b._h!==h2){b._h=h2;b.innerHTML=h2}}
+
+/* a light line chart for the Simple coin page: no axis numbers, just the shape and its chapters */
+function drawSimpleLine(x,w,h,c){const live=!c.story,pts=c.hist.slice();if(live)pts.push({t:Date.now(),mc:C.mcOf(c)});if(pts.length<2)return;
+  const t0=pts[0].t,t1=pts[pts.length-1].t,lanes=2,LH=13,band=c.chapters&&c.chapters.length?8+lanes*LH:4,top=band+10,bot=10,pl=4,pr=10;
+  let lo=Infinity,hi=-Infinity;for(const p of pts){if(p.mc<lo)lo=p.mc;if(p.mc>hi)hi=p.mc}lo=Math.log(lo*.96);hi=Math.log(hi*1.02);
+  const X=t=>pl+(w-pl-pr)*(t-t0)/((t1-t0)||1),Y=v=>top+(hi-Math.log(v))/((hi-lo)||1)*(h-top-bot),up=pts[pts.length-1].mc>=pts[0].mc,col=up?TK.up:TK.down;
+  const vAt=t=>{let a=0,b=pts.length-1;while(b-a>1){const m=(a+b)>>1;if(pts[m].t<=t)a=m;else b=m}return pts[Math.abs(pts[b].t-t)<Math.abs(pts[a].t-t)?b:a].mc};
+  const g=x.createLinearGradient(0,top,0,h);g.addColorStop(0,up?"rgba(59,227,138,.18)":"rgba(255,77,106,.16)");g.addColorStop(1,"rgba(0,0,0,0)");
+  x.beginPath();x.moveTo(X(t0),h-bot);for(const p of pts)x.lineTo(X(p.t),Y(p.mc));x.lineTo(X(t1),h-bot);x.closePath();x.fillStyle=g;x.fill();
+  x.beginPath();pts.forEach((p,i)=>i?x.lineTo(X(p.t),Y(p.mc)):x.moveTo(X(p.t),Y(p.mc)));x.strokeStyle=col;x.lineWidth=2;x.lineJoin="round";x.stroke();
+  const ex=X(t1),ey=Y(pts[pts.length-1].mc);x.fillStyle=col;x.beginPath();x.arc(ex,ey,3.5,0,7);x.fill();
+  if(c.chapters&&c.chapters.length){const lay=chapLayout(x,c,c.chapters,X,t=>Y(vAt(t)),w,true,lanes,h+"|s"+pts.length);drawChapMarks(x,lay,LH,true,false,w)}}
+
+/* the Simple coin page */
+function openCoinSimple(id){const c=coin(id);if(!c)return;haptic(8);W.open=id;W.sOpen=true;
+  overlay(`<button class="w-close w-press" data-x aria-label="Close">${XSVG}</button>
+  <div class="w-sc">
+    <div class="w-kick"><span class="tkr">$${esc(c.ticker)}</span><span>·</span><span>${esc(c.sport)}</span><span>·</span><span>${c.cat==="storyline"?"Storyline":"In-game moment"}</span></div>
+    <h2 class="w-sct">${esc(c.name)}</h2><p class="w-dstamp">${stampHTML(c)}</p>
+    <div class="w-sstat" id="wSStat"></div>
+    <div class="w-schart"><canvas id="wSChart" aria-label="How $${esc(c.ticker)} has moved, with its chapters"></canvas></div>
+    <div class="w-sact" id="wSAct"></div>
+    <div class="w-sfacts" id="wSFacts"></div>
+    ${c.line?`<p class="w-line">${esc(c.line)}</p>`:""}
+    <div id="wChWrap">${c.chapters&&c.chapters.length?chapListHTML(c):""}</div>
+    <div class="w-src">Curated by <b>${esc(c.creator)}</b> <span class="w-crec">· ${curatorRec(c.creator)}</span></div>
+    <p class="w-sproline">Want candles, the dial and slippage? <button type="button" class="w-linkbtn" data-vw="pro">Switch to Pro</button></p>
+  </div>`,"w-spanel");
+  reg($("#wSChart"),{id,simple:true});W.chk=chapKey(c);wireChapters();updSimple(true)}
+function updSimple(){const c=coin(W.open);if(!c||!$("#wSStat"))return;const m=dayCh(c),yp=youPct(c),p=c.grad?1:C.progOf(c);
+  const st=`<span class="big ${m>=0?"u":"d"}">${upTxt(m,chSuf(c))}</span>${yp!=null?`<span class="you ${yp>=0?"u":"d"}">You're ${yp>=0?"up":"down"} ${(Math.abs(yp)*100).toFixed(1)}%</span>`:""}`;
+  const ac=c.grad?`<p class="w-sclosed">In the Hall of Fame as No. ${pad3(hallNo(c))}. Its curve is closed.</p><button type="button" class="w-btn lg" data-exhibit="${c.id}">See the exhibit</button>`
+    :`<button type="button" class="w-btn pri lg" data-back="${c.id}">Back this moment</button>${yp!=null?`<button type="button" class="w-btn lg" data-letgo="${c.id}">Let it go</button>`:""}`;
+  const fa=`<span class="sx-fans">${fansTxt(fansOf(c))}</span><span class="sx-hall" aria-hidden="true"><i style="width:${(p*100).toFixed(1)}%"></i></span><span class="sx-hp">${c.grad?"In the Hall of Fame":Math.floor(p*100)+"% of the way to the Hall of Fame"}</span>`;
+  [["#wSStat",st],["#wSAct",ac],["#wSFacts",fa]].forEach(([k,h])=>{const e=$(k);if(e&&e._h!==h){e._h=h;e.innerHTML=h}});
+  const ck=chapKey(c);if(ck!==W.chk){W.chk=ck;const wr=$("#wChWrap");if(wr)wr.innerHTML=c.chapters&&c.chapters.length?chapListHTML(c):""}}
+
+/* the Back / Let it go sheet: amount chips, one tap to confirm, then a plain-words result */
+function closeSheet(){const e=$("#wSheet");if(e)e.remove()}
+function sheet(html){closeSheet();const el=document.createElement("div");el.className="w-sheetov";el.id="wSheet";el.innerHTML=`<div class="w-sheet" role="dialog" aria-modal="true">${html}</div>`;
+  el.addEventListener("click",e=>{if(e.target===el||e.target.closest("[data-sx]")){closeSheet();return}});uiRoot().appendChild(el);const f=el.querySelector("[data-amt],button");if(f)f.focus({preventScroll:true})}
+function backSheet(id,mode){const c=coin(id);if(!c||c.grad){if(c)openCoin(id);return}const back=mode!=="letgo";if(!back&&!c.holders.you)return;
+  const amts=back?[5,10,25,50]:[25,50,100];let amt=back?10:100;
+  const draw=()=>{const cash=S().user.cash,h=c.holders.you,yp=youPct(c);
+    sheet(`<button class="w-sheetx" data-sx aria-label="Close">${XSVG}</button><p class="w-sk">${back?"Back this moment":"Let it go"}</p><h3 class="w-sh">${esc(c.name)}</h3><p class="w-dstamp">${stampHTML(c)}</p>
+      <p class="w-sq">${back?"How much play cash?":"How much of your share?"}</p><div class="w-chipsx">${amts.map(a=>`<button type="button" data-amt="${a}" aria-pressed="${a===amt}">${back?"$"+a:a===100?"All":a+"%"}</button>`).join("")}</div>
+      <p class="w-snote">${back?(amt>cash?`You have ${money(cash)} of play cash.`:`${upTxt(dayCh(c),chSuf(c))} · ${fansTxt(fansOf(c))}. Prices move on buys and sells, never on the score.`):`You're ${yp>=0?"up":"down"} ${(Math.abs(yp)*100).toFixed(1)}% on it right now.`}</p>
+      <button type="button" class="w-btn pri lg w-sgo" data-go2 ${back&&amt>cash?"disabled":""}>${back?`Back it with $${amt}`:amt===100?"Let it all go":`Let ${amt}% go`}</button>`);
+    const el=$("#wSheet");el.querySelectorAll("[data-amt]").forEach(b=>b.onclick=()=>{amt=+b.dataset.amt;haptic(5);draw()});
+    el.querySelector("[data-go2]").onclick=()=>{const was=c.grad;let tr=null,before=youPct(c);
+      if(back){if(amt>S().user.cash)return;S().user.cash-=amt;tr=C.doBuy(c,"you",amt);if(!tr){S().user.cash+=amt;return}C.completeTask("buy")}
+      else{const hh=c.holders.you;if(!hh)return;tr=C.doSell(c,"you",hh.tok*amt/100);if(tr)S().user.cash+=tr.cash}
+      if(!tr)return;C.save();haptic([12,30,18],back?"buy":"sell");updStats();
+      if(!was&&c.grad){HALL.mine=c.id;closeSheet();setTimeout(()=>ceremony(c,true),250);return}
+      const now=youPct(c);
+      sheet(`<button class="w-sheetx" data-sx aria-label="Close">${XSVG}</button><div class="w-sok"><i aria-hidden="true">${back?"▲":"✓"}</i>
+        ${back?`<h3 class="w-sh">You're backing ${esc(c.name)}.</h3><p class="w-snote">You're ${now>=0?"up":"down"} ${(Math.abs(now)*100).toFixed(1)}% so far. Every buy pays a small share into its Hall pot, so you start just below zero.</p>`
+          :`<h3 class="w-sh">You let ${amt===100?"all of it":amt+"%"} go.</h3><p class="w-snote">You were ${before>=0?"up":"down"} ${(Math.abs(before)*100).toFixed(1)}% when you let go.${c.holders.you?` You still back the rest.`:""}</p>`}</div>
+        <div class="w-sbtns"><button type="button" class="w-btn lg" data-sx>Done</button><button type="button" class="w-btn pri lg" data-sopen="${c.id}">Open the moment</button></div>`);
+      const so=$("#wSheet [data-sopen]");if(so)so.onclick=()=>{closeSheet();if(!(W.open===c.id&&W.sOpen))openCoin(c.id)}}};
+  draw()}
+function settingsSheet(){sheet(`<button class="w-sheetx" data-sx aria-label="Close">${XSVG}</button><p class="w-sk">Settings</p><h3 class="w-sh">How should Tyche look?</h3>
+  <div class="w-vt big" role="group" aria-label="View"><button type="button" data-vw="simple" aria-pressed="${!!W.simple}">Simple</button><button type="button" data-vw="pro" aria-pressed="${!W.simple}">Pro</button></div>
+  <p class="w-snote"><b>Simple</b> shows each moment in plain words with one button to back it. <b>Pro</b> is the full terminal: candles, market cap, volume and the trade panel.</p>`);
+  const el=$("#wSheet");el.addEventListener("click",e=>{const b=e.target.closest("[data-vw]");if(b){setView(b.dataset.vw==="simple",true);el.querySelectorAll("[data-vw]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))}})}
+
+/* =====================================================================
+   THE PHONE APP (#app): a native-feeling skin over the same engine and the same website functions.
+   Home (Pulse + what's moving + live storylines), Explore, Hall, You, and Launch from the centre tab.
+   The old app UI keeps running underneath only because the engine lives in it; it is hidden.
+   ===================================================================== */
+const TA={scr:"home",sport:"All",sort:"movers",q:"",ord:{},ordAt:{},built:"",tick:0};
+const TI={home:'<path d="M4 11l8-6.5 8 6.5V20H4z"/><path d="M10 20v-5h4v5"/>',explore:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',hall:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/>',you:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.4-3.7 4.2-5.5 7.5-5.5s6.1 1.8 7.5 5.5"/>'};
+const tic=k=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TI[k]}</svg>`;
+function appBuild(){const scr=$("#screen");if(!scr||$("#tapp"))return;const el=document.createElement("div");el.className="tapp";el.id="tapp";el.setAttribute("aria-label","Tyche app");
+  el.innerHTML=`<header class="ta-top"><button type="button" class="ta-logo" data-tgo="home" aria-label="Tyche home"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="8" width="4" height="8" rx="1.6" fill="currentColor" opacity=".38"/><rect x="8" y="3" width="4" height="11" rx="1.6" fill="currentColor"/><rect x="14.5" y="6" width="4" height="7" rx="1.6" fill="#3BE38A"/></svg>tyche</button>
+      <span class="ta-cash"><small>Play cash</small><b class="num" id="taCash"></b></span><button type="button" class="ta-ic" id="taSet" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></header>
+    <main class="ta-body" id="taBody"></main>
+    <nav class="ta-tabs" aria-label="Tabs"><button type="button" class="ta-tab" data-tgo="home">${tic("home")}Home</button><button type="button" class="ta-tab" data-tgo="explore">${tic("explore")}Explore</button>
+      <button type="button" class="ta-plus" data-tlaunch aria-label="Launch a moment"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" class="ta-tab" data-tgo="hall">${tic("hall")}Hall</button><button type="button" class="ta-tab" data-tgo="you">${tic("you")}You</button></nav>
+    <div id="taOv"></div>`;
+  scr.appendChild(el);
+  el.addEventListener("click",e=>{const t=e.target;const g=t.closest("[data-tgo]");if(g){haptic(5);taGo(g.dataset.tgo);return}
+    if(t.closest("[data-tlaunch]")){haptic(8);openLaunch();return}if(t.closest("#taSet")){settingsSheet();return}
+    const sp=t.closest("[data-tsp]");if(sp){TA.sport=sp.dataset.tsp;TA.q="";haptic(5);taRender(true);return}
+    const so=t.closest("[data-tso]");if(so){TA.sort=so.dataset.tso;haptic(5);taRender(true);return}
+    if(t.closest("[data-tclear]")){TA.q="";taRender(true);return}
+    if(t.closest("[data-x]")){closeOv();return}
+    W.click(e)});
+  setInterval(appTick,1000)}
+function appEnter(){appBuild();if(!TA.entered){TA.entered=true;taGo("home")}}
+function taGo(scr){TA.scr=scr;closeOv();closeSheet();document.querySelectorAll("#tapp [data-tgo].ta-tab").forEach(b=>b.setAttribute("aria-current",b.dataset.tgo===scr?"page":"false"));taRender(true);const b=$("#taBody");if(b)b.scrollTop=0}
+const rowKey=c=>"c:"+c.id;
+function taRow(c){const L=c.chapters,q=L&&L.length?L[L.length-1]:null,fresh=q&&!c.story&&Date.now()-q.t<180000,up=q&&q.dir!=="down";
+  const why=fresh?`<i class="${up?"u":"d"}">${up?"▲":"▼"}</i> Ch. ${L.length} · ${esc(q.label)}${q.pend?" · suggested":""}`:esc(whyOf(c));
+  const pro=!W.simple,mc=C.mcOf(c),h1=change(c,3600000);
+  return`<div class="ta-row" data-open="${c.id}"><span class="ta-av" style="--sc:${sportCol(c.sport)}" aria-hidden="true">${sportIco(c.sport)}</span><div class="ta-mid"><b class="ta-nm">${esc(c.name)}</b>${stampHTML(c)}<p class="ta-why${fresh?" chx":""}">${why}</p>
+    ${pro?`<div class="ta-pro"><b class="num">${fmtUsd(mc)}</b><span class="num ${h1>=0?"u":"d"}">${pct(h1)} 1h</span>${candleSVG(c,12,64,20)}<span class="num ta-fa">${fansOf(c)} holders</span></div>`:`<div class="ta-sx">${simpleBits(c)}</div>`}
+    <div class="ta-act">${backBtn(c)}</div></div></div>`}
+function taList(kind){const now=Date.now();let l=S().coins.filter(c=>!(c.rugged&&now-c.rugged.t<120000));
+  if(kind==="move")l=l.filter(c=>!c.grad&&!c.liveStory).sort((a,b)=>Math.abs(change(b,600000))-Math.abs(change(a,600000))).slice(0,8);
+  else if(kind==="story"){const lc=c=>{const L=c.chapters;return L&&L.length?L[L.length-1].t:0};l=l.filter(c=>c.cat==="storyline"&&!c.grad).sort((a,b)=>lc(b)-lc(a))}
+  else if(kind==="pos")l=l.filter(c=>c.holders.you).sort((a,b)=>(youPct(b)||0)-(youPct(a)||0));
+  else{l=l.filter(c=>(TA.sport==="All"||c.sport===TA.sport)&&(!TA.q||hayOf(c).includes(TA.q)));const lc=c=>{const L=c.chapters;return L&&L.length?L[L.length-1].t:0};
+    if(TA.sort==="movers")l.sort((a,b)=>Math.abs(change(b,60000))-Math.abs(change(a,60000))||b.lastAct-a.lastAct);else if(TA.sort==="new")l.sort((a,b)=>b.created-a.created);
+    else if(TA.sort==="story"){l=l.filter(c=>c.cat==="storyline"&&!c.grad);l.sort((a,b)=>lc(b)-lc(a))}else{l=l.filter(c=>!c.grad);l.sort((a,b)=>C.progOf(b)-C.progOf(a))}}
+  /* calm ordering: the order only changes every 6 seconds */
+  const key=kind+"|"+TA.sport+"|"+TA.sort+"|"+TA.q,prev=TA.ord[key];if(prev&&now-(TA.ordAt[key]||0)<6000){const m=new Map(l.map(c=>[c.id,c]));const keep=prev.map(id=>m.get(id)).filter(Boolean);l.forEach(c=>{if(!prev.includes(c.id))keep.push(c)});l=keep}else{TA.ord[key]=l.map(c=>c.id);TA.ordAt[key]=now}
+  return l}
+function taFill(sel,l,empty){const ol=$(sel);if(!ol)return;flipList(ol,l.map(c=>({k:rowKey(c),c})),x=>taRow(x.c));const e=ol.nextElementSibling;if(e&&e.classList.contains("ta-empty"))e.hidden=!!l.length}
+function taRender(full){const b=$("#taBody");if(!b||MODE!=="app")return;const scr=TA.scr,k=scr+"|"+(W.simple?"s":"p");
+  if(full||TA.built!==k){TA.built=k;
+    if(scr==="home")b.innerHTML=`<section class="ta-sec"><h2 class="ta-h2">What's moving</h2><ol class="ta-rows" id="taMove"></ol></section>
+      <section class="ta-sec"><p class="w-pk"><i></i>Pulse · swipe for top news, players and sports</p>
+        <div class="ta-pulse"><div class="ta-pp"><h3>Top news</h3><ol class="w-pl news" id="taPN"></ol></div><div class="ta-pp"><h3>Top players</h3><ol class="w-pl players" id="taPP"></ol></div><div class="ta-pp"><h3>Top sports</h3><ol class="w-pl sports" id="taPS"></ol></div></div></section>
+      <section class="ta-sec"><h2 class="ta-h2">Live storylines</h2><p class="ta-lede">Real stories, still being written. Each chapter explains a move.</p><ol class="ta-rows" id="taStory"></ol></section>`;
+    else if(scr==="explore"){const sps=["All",...[...new Set(S().coins.map(c=>c.sport))]];
+      b.innerHTML=`<h2 class="ta-h">Explore</h2>${TA.q?`<p class="ta-q">Showing coins for “${esc(TA.q)}” <button type="button" class="w-linkbtn" data-tclear>Clear</button></p>`:""}
+        <div class="ta-chips" role="group" aria-label="Sport">${sps.map(s=>`<button type="button" data-tsp="${esc(s)}" aria-pressed="${TA.sport===s}" style="--c:${s==="All"?"#3BE38A":sportCol(s)}">${s==="All"?"":sportIco(s)}${esc(s)}</button>`).join("")}</div>
+        <div class="ta-seg" role="group" aria-label="Sort">${[["movers","Movers"],["new","New"],["story","Storylines"],["hall","Near Hall"]].map(([k2,l])=>`<button type="button" data-tso="${k2}" aria-pressed="${TA.sort===k2}">${l}</button>`).join("")}</div>
+        <ol class="ta-rows" id="taEx"></ol><p class="ta-empty" hidden>No coins here yet. Try another sport.</p>`}
+    else if(scr==="hall"){const F=FOUND(),l=hallList(),bl=ballotList();
+      b.innerHTML=`<div class="w-hallband ta-hall"><p class="w-eyeb">Permanent collection</p><h2 class="ta-h">Hall of Fame</h2><p class="ta-lede">Moments that held up. A coin gets in by raising $8,500 on its curve, and once it's in, it stays in. <b class="num">${l.length+F.length}</b> inducted.</p>
+        <div id="taFound">${foundingHTML(F[0])}${F.length>1?storyHallHTML(F.slice(1)):""}</div>
+        <header class="w-hsub"><h3>${l.length?"Latest inductee":"The next plaque"}</h3></header><div id="taFeat">${l[0]?exhibitHTML(l[0],false):plinthHTML(bl[0])}</div>
+        <div id="taBallot">${bl.length?ballotHTML(bl):""}</div></div>`;
+      b.querySelectorAll("canvas[data-brassc]").forEach(cv=>reg(cv,{brass:true,id:cv.dataset.brassc}))}
+    else if(scr==="you")b.innerHTML=`<h2 class="ta-h">You</h2><div class="ta-wallet"><span class="ta-k">Play cash</span><b class="num" id="taCash2"></b><p class="ta-lede">Play money only. Every trader except you is a bot.</p></div>
+      <section class="ta-sec"><h2 class="ta-h2">Moments you back</h2><ol class="ta-rows" id="taPos"></ol><p class="ta-empty" hidden>You're not backing anything yet. Find a moment on Home or Explore and tap Back this moment.</p></section>
+      <section class="ta-sec"><h2 class="ta-h2">Streak and badges</h2><ul class="ta-badges"><li><b>Streak</b><span>Back a moment three days in a row to start one.</span></li><li><b>First back</b><span id="taB1"></span></li><li><b>Called a chapter</b><span>Confirm a chapter on a coin you hold.</span></li><li><b>Hall of Famer</b><span>Hold a coin when it gets into the Hall.</span></li></ul><p class="ta-note">Badges are placeholders in this prototype.</p></section>
+      <section class="ta-sec"><h2 class="ta-h2">View</h2><div class="w-vt big" role="group" aria-label="View"><button type="button" data-vw="simple" aria-pressed="${!!W.simple}">Simple</button><button type="button" data-vw="pro" aria-pressed="${!W.simple}">Pro</button></div><p class="ta-note">Simple shows each moment in plain words with one button. Pro shows candles, market cap and the full trade panel.</p></section>`}
+  appTick(true)}
+function appTick(force){if(MODE!=="app"||!$("#tapp"))return;const u=S().user,cash=money(u.cash);[$("#taCash"),$("#taCash2")].forEach(e=>{if(e&&e.textContent!==cash)e.textContent=cash});
+  const scr=TA.scr;TA.tick++;
+  if(scr==="home"){if(force||TA.tick%10===0||!$("#taPN").children.length)renderPulse({n:"#taPN",p:"#taPP",s:"#taPS",app:true});taFill("#taMove",taList("move"));taFill("#taStory",taList("story"))}
+  else if(scr==="explore")taFill("#taEx",taList("ex"));
+  else if(scr==="you"){taFill("#taPos",taList("pos"));const b1=$("#taB1");if(b1)b1.textContent=S().coins.some(c=>c.holders.you)?"Earned. You backed your first moment.":"Back any moment to earn it."}
+  else if(scr==="hall"&&TA.tick%3===0){const bb=$("#taBallot"),bl=ballotList();if(bb){const h=bl.length?ballotHTML(bl):"";if(bb._h!==h){bb._h=h;bb.innerHTML=h}}
+    $("#taBody").querySelectorAll("[data-bpct]").forEach(e=>{const c=coin(e.dataset.bpct);if(c)e.textContent=Math.floor(C.progOf(c)*100)+"%"});
+    $("#taBody").querySelectorAll("[data-braised]").forEach(e=>{const c=coin(e.dataset.braised);if(c)e.textContent=`${fmtUsd(Math.min(c.real,GRAD_USD))} of $8.5K raised`});
+    $("#taBody").querySelectorAll("[data-bbar]").forEach(e=>{const c=coin(e.dataset.bbar);if(c)e.style.width=(C.progOf(c)*100).toFixed(1)+"%"})}
+  if(W.open)(W.sOpen?updSimple():updDetail())}
+
 /* ---------- explore: a live terminal (Table) plus the compact cards (Grid) ---------- */
 const XN={up:"#3BE38A",dn:"#FF4D6A"};
 const XICO={story:'<path d="M6 3.5h12v17l-6-4-6 4z"/>',movers:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',new:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',hall:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/>',top:'<path d="M5 20V10M12 20V4M19 20v-7"/>',old:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',last:'<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',table:'<path d="M4 6h16M4 12h16M4 18h16"/>',filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>'};
@@ -4094,7 +4416,7 @@ function makeRow(c){const el=document.createElement("div");el.className="w-trw"+
   <div class="w-tc"><canvas class="w-tcv" aria-hidden="true"></canvas></div><div class="w-tc r mc"></div>
   <div class="w-tc pr hall"><span class="w-tbar"><i></i></span><span></span></div><div class="w-tc pr ath"><span class="w-tbar"><i></i></span><span></span></div>
   <div class="w-tc r dim age"></div><div class="w-tc r trd"></div><div class="w-tc r vol"></div><div class="w-tc r hld"></div><div class="w-tc r c3"></div><div class="w-tc r c1"></div>
-  <button class="w-tbuy" data-qbuy="${c.id}">Buy $${W.qb}</button><div class="w-twhy"><span class="tg"></span><span class="why">${esc(whyOf(c))}</span></div>`;
+  <button class="w-tbuy" data-qbuy="${c.id}">Buy $${W.qb}</button><div class="w-tc sx"></div><div class="w-tc sxb"></div><div class="w-twhy"><span class="tg"></span><span class="why">${esc(whyOf(c))}</span></div>`;
   reg(el.querySelector("canvas"),{id:c.id,N:16,pt:5,pb:5,pl:0,pr:10,maxBw:4.5,bf:.55,halo:false,glow:true,priceLine:true,up:XN.up,dn:XN.dn});
   el._lt=c.trades[0]?c.trades[0].t:0;setTimeout(()=>el.classList.remove("enter"),800);return el}
 function fillRow2(el,c,now){const mc=C.mcOf(c),pm=+(el.dataset.mc||0),e=el.querySelector(".mc");
@@ -4106,7 +4428,7 @@ function fillRow2(el,c,now){const mc=C.mcOf(c),pm=+(el.dataset.mc||0),e=el.query
   const ath=Math.max(c.ath||mc,mc),ar=mc/ath,ab=el.querySelector(".ath .w-tbar");ab.firstChild.style.width=(ar*100).toFixed(1)+"%";if(el._athv&&ath>el._athv*1.0005)el._athAt=now;el._athv=ath;ab.classList.toggle("gold",ar>=.995);ab.classList.toggle("spk",now-(el._athAt||0)<6000);ab.nextElementSibling.textContent=fmtUsd(ath);
   el.querySelector(".age").textContent=ago(c.created);const v5=volOf(c,300000);el.querySelector(".trd").textContent=v5.n;el.querySelector(".vol").textContent=fmtUsd(v5.v);el.querySelector(".hld").textContent=Object.keys(c.holders).length;
   const p3=pill(change(c,180000)),p1=pill(change(c,3600000)),c3=el.querySelector(".c3"),c1=el.querySelector(".c1");if(c3._k!==p3){c3._k=p3;c3.innerHTML=p3}if(c1._k!==p1){c1._k=p1;c1.innerHTML=p1}
-  chapLine(el.querySelector(".w-twhy .why"),c,now);
+  chapLine(el.querySelector(".w-twhy .why"),c,now);if(W.simple)fillSimple(el,c);
   const tg=(c.rugged&&now-c.rugged.t<120000?'<span class="w-ttag dump">Dumped</span>':"")+(c.grad?'<span class="w-ttag hof">Hall of Fame</span>':"")+(c.cat==="storyline"?'<span class="w-ttag story">Storyline</span>':"")+(c.holders.you?'<span class="w-ttag hold">You hold</span>':""),te=el.querySelector(".tg");if(te._k!==tg){te._k=tg;te.innerHTML=tg}}
 function renderTable(force){const box=$("#wTbody"),now=Date.now(),l=list(),hov=box.matches(":hover");const ts=$("#wTscroll");if(ts&&ts.clientWidth&&+ts.dataset.vw!==ts.clientWidth){ts.dataset.vw=ts.clientWidth;ts.style.setProperty("--tvw",ts.clientWidth+"px")}
   const every=W.sort==="movers"?3000:6000,ids=l.map(c=>c.id).join();
@@ -4137,7 +4459,7 @@ function makeCard(c){const el=document.createElement("article");el.className="w-
   <div class="w-mline">${stampHTML(c)}<p class="why">${esc(whyOf(c))}</p></div>
   <canvas class="w-cdl" aria-hidden="true"></canvas>
   <div class="w-cf"><div class="w-num"><span class="w-mc num"></span><span class="w-chg num"></span></div><button class="w-qbuy w-press" data-qbuy="${c.id}">Buy $${W.qb}</button></div>
-  <span class="w-bar w-cbar"><i></i></span>`;
+  <span class="w-bar w-cbar"><i></i></span><div class="sx"></div><div class="sxb"></div>`;
   reg(el.querySelector("canvas"),{id:c.id,N:14,pt:4,pb:4,maxBw:9,up:"#3BE38A",dn:"#FF4D6A"});
   setTimeout(()=>el.classList.remove("enter"),700);return el}
 function fillCard(el,c,now){const mc=C.mcOf(c),pm=+(el.dataset.mc||0),e=el.querySelector(".w-mc");
@@ -4145,7 +4467,7 @@ function fillCard(el,c,now){const mc=C.mcOf(c),pm=+(el.dataset.mc||0),e=el.query
   el.dataset.mc=mc;e.textContent=fmtUsd(mc);const ch=change(c,180000),ce=el.querySelector(".w-chg");ce.innerHTML=`${pct(ch)}<small>3m</small>`;ce.className="w-chg num "+(ch>=0?"u":"d");
   el.querySelector(".age").textContent=ago(c.created);const p=C.progOf(c);const bar=el.querySelector(".w-bar");bar.classList.toggle("full",!!c.grad);bar.firstChild.style.width=(c.grad?100:p*100)+"%";bar.title=c.grad?"In the Hall of Fame":Math.floor(p*100)+"% to the Hall of Fame";
   const stt=c.rugged&&now-c.rugged.t<120000?'<span class="w-st dn">Dumped</span>':c.grad?'<span class="w-st hof">Hall</span>':C.momentum(c)>.12?'<span class="w-st up">Rising</span>':c.holders.you?'<span class="w-st">You hold</span>':"";
-  const se=el.querySelector(".w-state");if(se.dataset.k!==stt){se.dataset.k=stt;se.innerHTML=stt}chapLine(el.querySelector(".w-mline .why"),c,now)}
+  const se=el.querySelector(".w-state");if(se.dataset.k!==stt){se.dataset.k=stt;se.innerHTML=stt}chapLine(el.querySelector(".w-mline .why"),c,now);if(W.simple)fillSimple(el,c)}
 function renderGrid(force){if(W.view==="table")return renderTable(force);const g=$("#wGrid"),now=Date.now(),l=list();
   const hov=g.matches(":hover");if(force||(!hov&&now-W.lastOrder>12000)||g.children.length!==l.length){W.lastOrder=now;
     const before=new Map();if(!force&&!reduce())for(const[id,el]of W.cards)if(el.isConnected)before.set(id,el.getBoundingClientRect());
@@ -4228,12 +4550,12 @@ function ceremony(c,yours){if(!c||!c.grad)return;closeCer();const el=document.cr
     <p class="w-pstamp w-cerst"><span class="sp">${esc(c.sport)}</span>${stampHTML(c,"hall")}</p>
     <div class="w-cercv"><canvas aria-label="The curve of $${esc(c.ticker)} from launch to the Hall"></canvas></div>
     <div class="w-cerend"><p class="w-pcite">${esc(whyOf(c))}</p>${c.chapters&&c.chapters.length>8?"":chapMiniHTML(c)}${plaqueFacts(c)}<div class="w-pact"><button class="w-hlink" data-exhibit="${c.id}">See the exhibit</button><button class="w-hlink2" data-replay="${c.id}">Replay</button></div></div></div>`;
-  $("#web").appendChild(el);document.documentElement.style.overflow="hidden";try{C.sfx("hof")}catch(_){}
+  uiRoot().appendChild(el);document.documentElement.style.overflow="hidden";try{C.sfx("hof")}catch(_){}
   const cv=el.querySelector("canvas"),t0=performance.now(),R=reduce(),D0=R?0:1650,D=R?1:1500;
   const step=now=>{if(!cv.isConnected)return;const p=R?1:clamp((now-t0-D0)/D,0,1),e=1-Math.pow(1-p,3),f=fit(cv);if(f)drawBrass(f.x,f.w,f.h,c,e,{big:true});if(p<1)CER.raf=requestAnimationFrame(step)};CER.raf=requestAnimationFrame(step);
   setTimeout(()=>{const b=el.querySelector("[data-exhibit]");if(b&&b.isConnected)b.focus({preventScroll:true})},R?30:3300)}
 function closeCer(){cancelAnimationFrame(CER.raf);const e=$("#wCer");if(e){e.remove();if(!$("#wOv"))document.documentElement.style.overflow=""}}
-function goExhibit(id){closeCer();if($("#wOv"))closeOv();const t=document.getElementById("ex-"+id)||$("#wHallSec");if(!t)return;t.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"center"});t.classList.remove("w-flash");void t.offsetWidth;t.classList.add("w-flash")}
+function goExhibit(id){closeCer();if($("#wOv"))closeOv();if(MODE==="app"){closeSheet();taGo("hall");setTimeout(()=>{const t=$("#taBody").querySelector("#ex-"+CSS.escape(id));if(t)t.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"center"})},120);return}const t=document.getElementById("ex-"+id)||$("#wHallSec");if(!t)return;t.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"center"});t.classList.remove("w-flash");void t.offsetWidth;t.classList.add("w-flash")}
 
 /* ---------- activity toasts (who's trading right now) ---------- */
 let lastActAt=0;
@@ -4244,11 +4566,12 @@ function activity(now){if(now-lastActAt<2800||document.hidden)return;let best=nu
 
 /* ---------- overlay + coin detail ---------- */
 const XSVG=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
-function overlay(html,cls=""){const r=$("#wOvRoot");r.innerHTML=`<div class="w-ov" id="wOv"><div class="w-panel ${cls}" role="dialog" aria-modal="true">${html}</div></div>`;document.documentElement.style.overflow="hidden";
+const uiRoot=()=>MODE==="app"&&$("#tapp")?$("#tapp"):$("#web");
+function overlay(html,cls=""){const r=MODE==="app"&&$("#taOv")?$("#taOv"):$("#wOvRoot");r.innerHTML=`<div class="w-ov" id="wOv"><div class="w-panel ${cls}" role="dialog" aria-modal="true">${html}</div></div>`;document.documentElement.style.overflow="hidden";
   $("#wOv").onclick=e=>{if(e.target.id==="wOv"||e.target.closest("[data-x]"))closeOv()};setTimeout(()=>{const b=$("#wOv .w-close");if(b)b.focus({preventScroll:true})},30)}
-function closeOv(){$("#wOvRoot").innerHTML="";W.open=null;document.documentElement.style.overflow=""}
+function closeOv(){$("#wOvRoot").innerHTML="";const ta=$("#taOv");if(ta)ta.innerHTML="";W.open=null;document.documentElement.style.overflow=""}
 function sbHTML(c){if(!c.sb&&!c.clock)return"";return`<span class="w-sb">${c.sb?`<span>${esc(c.sb.a)} <span class="sc">${esc(c.sb.as)}</span></span><span>${esc(c.sb.b||"")} <span class="sc">${esc(c.sb.bs)}</span></span>`:""}${c.clock?`<span class="clk">${esc(c.clock)}</span>`:""}</span>`}
-function openCoin(id){const c=coin(id);if(!c)return;haptic(8);
+function openCoin(id){if(W.simple)return openCoinSimple(id);W.sOpen=false;const c=coin(id);if(!c)return;haptic(8);
   W.open=id;W.side=c.holders.you&&W.side==="sell"?"sell":"buy";
   overlay(`<button class="w-close w-press" data-x aria-label="Close">${XSVG}</button>
   <div class="w-split"><div class="w-left">
@@ -4515,13 +4838,17 @@ function startMesh(){const cv=$("#wMesh");if(!cv)return;let gl=null;try{gl=cv.ge
 
 /* ---------- render loop ---------- */
 function render(force){if(!C||MODE!=="web")return;renderSports();renderGrid(force);renderRail();renderHall();heroBoard(force);updStats();if(force||!W.tapeAt||Date.now()-W.tapeAt>15000){W.tapeAt=Date.now();renderTape()}}
-function frame(now){if(MODE==="web"&&C){arcTick(now);drawLive(now)}requestAnimationFrame(frame)}
-function tickUI(){if(MODE!=="web"||!C)return;const now=Date.now();if(now-PULSE.at>10000){PULSE.at=now;renderPulse()}renderGrid(false);if(now-(W.stAt||0)>1400){W.stAt=now;updStats()}heroBoard(false);updEta();updArcPc();renderRail();renderHall();activity(now);if(W.open)updDetail()}
+function frame(now){if(C){if(MODE==="web")arcTick(now);drawLive(now)}requestAnimationFrame(frame)}
+function tickUI(){if(MODE!=="web"||!C)return;const now=Date.now();if(now-PULSE.at>10000){PULSE.at=now;renderPulse()}renderGrid(false);if(now-(W.stAt||0)>1400){W.stAt=now;updStats()}heroBoard(false);updEta();updArcPc();renderRail();renderHall();activity(now);if(W.open)(W.sOpen?updSimple():updDetail())}
 function themeChanged(){readTokens();ARC.items.length&&($("#wRail").dataset.k="");renderRail();renderTape()}
 
 /* ---------- wiring ---------- */
 function wire(){
-  $("#web").addEventListener("click",e=>{const t=e.target;
+  const webClick=e=>{const t=e.target;
+    const bk=t.closest("[data-back]");if(bk){e.stopPropagation();backSheet(bk.dataset.back,"back");return}
+    const lg=t.closest("[data-letgo]");if(lg){e.stopPropagation();backSheet(lg.dataset.letgo,"letgo");return}
+    const vwb=t.closest("[data-vw]");if(vwb){setView(vwb.dataset.vw==="simple",true);return}
+    if(t.closest("#wSet")){settingsSheet();return}
     const rp=t.closest("[data-replay]");if(rp){e.stopPropagation();ceremony(coin(rp.dataset.replay));return}
     const xh=t.closest("[data-exhibit]");if(xh){e.stopPropagation();goExhibit(xh.dataset.exhibit);return}
     if(t.closest("[data-cerx]")){closeCer();return}
@@ -4542,7 +4869,8 @@ function wire(){
     const ac=t.closest("[data-arc]");if(ac){if(ARC.moved){ARC.moved=false;return}const i=+ac.dataset.arc;if(i===arcIdx(ARC.t)){const b=$("#wAinfo [data-launch],#wAinfo [data-open]");if(b)b.click()}else arcTo(i);return}
     const sp=t.closest("[data-sp]");if(sp){W.sport=sp.dataset.sp;haptic(5);[...$("#wSports").children].forEach(x=>x.setAttribute("aria-pressed",x===sp));renderGrid(true);return}
     const so=t.closest("#wSort [data-s]");if(so){W.sort=so.dataset.s;haptic(5);[...$("#wSort").children].forEach(x=>x.setAttribute("aria-pressed",x===so));renderGrid(true);return}
-    const cd=t.closest(".w-card");if(cd){openCoin(cd.dataset.id)}});
+    const cd=t.closest(".w-card");if(cd){openCoin(cd.dataset.id)}};
+  $("#web").addEventListener("click",webClick);W.click=webClick;
   $("#wGrid").addEventListener("keydown",e=>{const cd=e.target.closest(".w-card");if(cd&&e.key==="Enter")openCoin(cd.dataset.id)});
   $("#wTbody").addEventListener("keydown",e=>{const r=e.target.closest(".w-trw");if(r&&e.target===r&&e.key==="Enter")openCoin(r.dataset.id)});
   $("#wQbIn").addEventListener("change",e=>setQb(e.target.value));exInit();
@@ -4560,7 +4888,7 @@ function wire(){
   if(window.matchMedia){const mq=matchMedia("(prefers-color-scheme: dark)");(mq.addEventListener?mq.addEventListener("change",themeChanged):mq.addListener(themeChanged))}
   new MutationObserver(themeChanged).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 }
-function boot(){if(!window.CLUTCH||!window.CLUTCH.S){setTimeout(boot,120);return}C=window.CLUTCH;readTokens();try{seedLiveStories()}catch(e){console.error(e)}wire();setMode(pickMode());
+function boot(){if(!window.CLUTCH||!window.CLUTCH.S){setTimeout(boot,120);return}C=window.CLUTCH;readTokens();try{seedLiveStories()}catch(e){console.error(e)}wire();appBuild();setMode(pickMode());
   setInterval(tickUI,450);setInterval(chapTick,1000);setInterval(rotateWord,2600);requestAnimationFrame(frame);startMesh()}
 boot();
 })();
