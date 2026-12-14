@@ -114,6 +114,9 @@ nav.tabs a.launch{margin-left:auto;color:var(--acc)}
 /* leaderboard */
 .lb .row{grid-template-columns:2.2em 1fr auto}
 .me-row{background:var(--accs)}
+.bot{display:inline-block;margin-left:6px;padding:1px 5px;border-radius:5px;font:600 10px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--faint);border:1px solid var(--line);vertical-align:1px}
+.bots{margin-top:34px}.bots h2{font-size:15px;font-weight:600;margin-bottom:4px}.bots p.s{font-size:13px;color:var(--dim);margin-bottom:8px}
+.bots .row{grid-template-columns:1fr auto}.bots .rule{display:block;font-size:12px;color:var(--dim);margin-top:3px}
 
 /* forms */
 .form{padding:22px 0;display:grid;gap:16px;max-width:560px}
@@ -196,6 +199,9 @@ const SB_KEY="sb_publishable_5uO9T1PTvSfMDCvPMD-jhQ_JuN4g9X_";
 const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isBot=h=>/^BOT_/i.test(h||"");
+const hn=h=>"@"+esc(h)+(isBot(h)?'<span class="bot">BOT</span>':"");
+const BOTRULES={BOT_House:"Backs every new coin with $15 in its first 48 hours.",BOT_Hype:"Chases action: backs $10 of whatever has 2+ trades in the last hour.",BOT_Contrarian:"Sells half of anything up 25% in a day. Buys $10 of anything down 10%.",BOT_Patient:"Every few hours, backs $10 of a moment at least 3 days old."};
 const money=(n,d)=>{n=+n||0;const a=Math.abs(n);if(a>=1e6)return"$"+(n/1e6).toFixed(2)+"M";if(a>=1e4)return"$"+(n/1e3).toFixed(1)+"K";return"$"+n.toLocaleString("en-US",{minimumFractionDigits:d??2,maximumFractionDigits:d??2})};
 const pct=n=>{n=+n||0;if(Math.abs(n)<0.05)return"0.0%";return(n>=0?"+":"−")+Math.abs(n).toFixed(1)+"%"};
 const ago=t=>{const s=(Date.now()-new Date(t))/1e3;if(s<60)return"now";if(s<3600)return Math.floor(s/60)+"m";if(s<86400)return Math.floor(s/3600)+"h";return Math.floor(s/86400)+"d"};
@@ -207,6 +213,7 @@ function errMsg(e){return(e&&(e.message||e.error_description))||"Something went 
 async function session(){const{data}=await sb.auth.getSession();return data.session}
 async function join(name){
   if(!/^[A-Za-z0-9_]{3,16}$/.test(name))return toast("3–16 letters, numbers or _");
+  if(isBot(name))return toast("Names starting with BOT_ are for Tyche's bots");
   $("#jgo").disabled=true;
   try{
     if(!await session()){const{error}=await sb.auth.signInAnonymously();if(error)throw error}
@@ -228,7 +235,7 @@ function paintBal(){
 }
 async function loadTape(){
   const{data}=await sb.from("trades").select("side,usd,created_at,coin_id,profiles(handle),coins(ticker)").order("created_at",{ascending:false}).limit(16);
-  const items=(data||[]).map(t=>`<i>@${esc(t.profiles?.handle||"fan")} ${t.side==="buy"?"backed":"let go of"} <b>$${esc(t.coins?.ticker)}</b> ${money(t.usd,0)} · ${ago(t.created_at)}</i>`);
+  const items=(data||[]).map(t=>`<i>${hn(t.profiles?.handle||"fan")} ${t.side==="buy"?"backed":"let go of"} <b>$${esc(t.coins?.ticker)}</b> ${money(t.usd,0)} · ${ago(t.created_at)}</i>`);
   $("#taperun").innerHTML=items.length?items.join(""):"<i>No trades yet. Be the first to back a moment.</i>";
 }
 async function refresh(){await Promise.all([loadBoard(),loadMe(),loadTape()]);paintBal()}
@@ -239,7 +246,7 @@ function rowHTML(c,i){
   <div><div class="tk">$${esc(c.ticker)}<small class="${st?"st":""}">${st?"Storyline":esc(c.sport)}</small></div></div>
   <div class="num"><b>${money(c.worth,0)}</b><span class="${c.chg>=0?"up":"down"}">${pct(c.chg)}</span></div>
   <div class="ttl">${esc(c.title)}</div>
-  <div class="meta">${c.holders} backer${c.holders==1?"":"s"} · ${money(Math.max(0,c.backed),0)} backed${c.creator_handle?` · launched by @${esc(c.creator_handle)}`:""}</div></a>`;
+  <div class="meta">${c.holders} backer${c.holders==1?"":"s"} · ${money(Math.max(0,c.backed),0)} backed${c.creator_handle?` · launched by ${hn(c.creator_handle)}`:""}</div></a>`;
 }
 function viewMarket(){
   const sports=["All","Storylines",...new Set(BOARD.map(c=>c.sport))];
@@ -247,7 +254,7 @@ function viewMarket(){
   const by={hot:(a,b)=>b.trades_1h-a.trades_1h||b.worth-a.worth||new Date(b.created_at)-new Date(a.created_at),top:(a,b)=>b.worth-a.worth||new Date(b.created_at)-new Date(a.created_at),move:(a,b)=>Math.abs(b.chg)-Math.abs(a.chg)||new Date(b.created_at)-new Date(a.created_at),new:(a,b)=>new Date(b.created_at)-new Date(a.created_at)}[SORT];
   list.sort(by);
   $("#view").innerHTML=`<section class="lede"><h1>What's this moment <em>worth?</em></h1><p>Back the moments you think matter with play money. Every buy pushes the price up, every sale pulls it down. The crowd decides.</p></section>
-  <ol class="how"><li><b>Every coin starts at $3K.</b> Same price, same rules, for every moment.</li><li><b>Only fans move the price.</b> Tyche never trades. No insiders, no hidden supply.</li><li><b>Every trade is public.</b> Who backed what, when, and for how much. <a href="#/how">How prices work →</a></li></ol>
+  <ol class="how"><li><b>Every coin starts at $3K.</b> Same price, same rules, for every moment.</li><li><b>Fans move the price, plus four labelled bots.</b> The bots trade small amounts on public rules and are tagged BOT everywhere. No insiders, no hidden supply.</li><li><b>Every trade is public.</b> Who backed what, when, and for how much. <a href="#/how">How prices work →</a></li></ol>
   <div class="filters">${sports.map(s=>`<button class="chip ${s===FILTER?"on":""}" data-f="${esc(s)}">${esc(s)}</button>`).join("")}
   <div class="sort">${[["hot","Active"],["top","Top"],["move","Movers"],["new","New"]].map(([k,l])=>`<button class="${k===SORT?"on":""}" data-s="${k}">${l}</button>`).join("")}</div></div>
   <div class="ledger">${list.map(rowHTML).join("")||`<p class="empty">Nothing here yet.</p>`}</div>`;
@@ -275,7 +282,7 @@ async function viewCoin(id){
   const pts=[{p:START},...(tr||[]).map(t=>({p:+t.price}))];
   const st=c.kind==="storyline";
   $("#view").innerHTML=`<a class="back" href="#/">← Market</a>
-  <section class="coinhead"><div class="tk">$${esc(c.ticker)} · ${st?"Storyline":esc(c.sport)}${c.creator_handle?` · launched by @${esc(c.creator_handle)}`:""}</div>
+  <section class="coinhead"><div class="tk">$${esc(c.ticker)} · ${st?"Storyline":esc(c.sport)}${c.creator_handle?` · launched by ${hn(c.creator_handle)}`:""}</div>
   <h2>${esc(c.title)}</h2>
   <div class="figs"><div><b>${money(c.worth,0)}</b><span>Worth</span></div><div><b class="${since>=0?"up":"down"}">${pct(since)}</b><span>Since launch</span></div><div><b>${money(Math.max(0,c.backed),0)}</b><span>Backed</span></div><div><b>${c.holders}</b><span>Backers</span></div></div>
   <div class="chart">${chartSVG(pts)}</div>
@@ -288,10 +295,10 @@ async function viewCoin(id){
     <div class="sell"><h3>Your position</h3><div class="hold" style="margin-top:12px">${h?`<span><b class="mono">${money(val)}</b> now · ${money(h.cost)} put in <span class="${val>=h.cost?"up":"down"}">${pct((val/h.cost-1)*100)}</span></span><span class="sp"></span><button class="btn ghost" data-s="0.5">Let half go</button><button class="btn ghost" data-s="1">Let it all go</button>`:`<span style="color:var(--dim)">You haven't backed this yet.</span>`}</div></div>
   </section>
   <section class="sec"><h3>Chapters</h3><p class="def" style="margin-top:6px">Why the price moved. Anyone can add one, once every 10 minutes per coin.</p>
-    <ul class="tl">${(ch||[]).map(q=>`<li>${esc(q.label)}<small>${q.profiles?.handle?"@"+esc(q.profiles.handle)+" · "+ago(q.created_at):"The story so far"}${q.profiles?.handle&&q.price?" · at "+money(q.price*1e9,0)+" worth":""}</small></li>`).join("")||`<li style="color:var(--dim)">No chapters yet.</li>`}</ul>
+    <ul class="tl">${(ch||[]).map(q=>`<li>${esc(q.label)}<small>${q.profiles?.handle?hn(q.profiles.handle)+" · "+ago(q.created_at):"The story so far"}${q.profiles?.handle&&q.price?" · at "+money(q.price*1e9,0)+" worth":""}</small></li>`).join("")||`<li style="color:var(--dim)">No chapters yet.</li>`}</ul>
     <div class="addch"><input id="chl" maxlength="120" placeholder="What just happened? e.g. Club releases a statement"><button class="btn ghost" id="chb">Add</button></div>
   </section>
-  <section class="sec"><h3>Recent activity</h3><ul class="trades">${(tr||[]).slice(-12).reverse().map(t=>`<li><span>@${esc(t.profiles?.handle||"fan")}</span><span class="${t.side==="buy"?"up":"down"}">${t.side==="buy"?"backed":"let go"} ${money(t.usd)}</span><span>${ago(t.created_at)}</span></li>`).join("")||`<li style="color:var(--dim)">No trades yet.</li>`}</ul></section>`;
+  <section class="sec"><h3>Recent activity</h3><ul class="trades">${(tr||[]).slice(-12).reverse().map(t=>`<li><span>${hn(t.profiles?.handle||"fan")}</span><span class="${t.side==="buy"?"up":"down"}">${t.side==="buy"?"backed":"let go"} ${money(t.usd)}</span><span>${ago(t.created_at)}</span></li>`).join("")||`<li style="color:var(--dim)">No trades yet.</li>`}</ul></section>`;
   $("#view").querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>buy(id,+b.dataset.b,b));
   $("#custb").onclick=()=>{const v=parseFloat($("#cust").value);if(!(v>=1))return toast("Minimum is $1");buy(id,v,$("#custb"))};
   $("#view").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>sell(id,+b.dataset.s,b));
@@ -315,9 +322,15 @@ async function addChapter(id){
 }
 
 async function viewBoard(){
-  const{data}=await sb.from("leaderboard").select("id,handle,equity").order("equity",{ascending:false}).limit(100);
+  const[{data},{data:bh}]=await Promise.all([sb.from("leaderboard").select("id,handle,equity").order("equity",{ascending:false}).limit(120),
+    sb.from("holdings").select("qty,cost,profiles!inner(handle),coins(vusd,vtok)").ilike("profiles.handle","BOT\\_%")]);
+  const fans=(data||[]).filter(r=>!isBot(r.handle));
+  const bp={};(bh||[]).forEach(h=>{const k=h.profiles.handle;const v=h.qty*h.coins.vusd/h.coins.vtok;bp[k]=bp[k]||{v:0,c:0};bp[k].v+=v;bp[k].c+=+h.cost});
+  const bots=Object.keys(BOTRULES).map(k=>({h:k,p:bp[k]&&bp[k].c>0?(bp[k].v/bp[k].c-1)*100:0,c:bp[k]?bp[k].c:0}));
   $("#view").innerHTML=`<section class="lede"><h1>Who reads the <em>moment</em> best?</h1><p>Ranked by total play money: cash plus what your coins are worth now. Everyone started at $1,000.</p></section>
-  <div class="ledger lb">${(data||[]).map((r,i)=>{const p=(r.equity/1000-1)*100;return`<div class="row ${ME&&r.id===ME.id?"me-row":""}"><span class="rank">${String(i+1).padStart(2,"0")}</span><div class="tk">@${esc(r.handle)}</div><div class="num"><b>${money(r.equity)}</b><span class="${p>=0?"up":"down"}">${pct(p)}</span></div></div>`}).join("")||`<p class="empty">No players yet.</p>`}</div>`;
+  <div class="ledger lb">${fans.map((r,i)=>{const p=(r.equity/1000-1)*100;return`<div class="row ${ME&&r.id===ME.id?"me-row":""}"><span class="rank">${String(i+1).padStart(2,"0")}</span><div class="tk">@${esc(r.handle)}</div><div class="num"><b>${money(r.equity)}</b><span class="${p>=0?"up":"down"}">${pct(p)}</span></div></div>`}).join("")||`<p class="empty">No players yet.</p>`}</div>
+  <section class="bots"><h2>Beat the bots</h2><p class="s">Four bots trade on simple public rules so the market never sits still. They're not on the leaderboard. Their score is how their backs have done.</p>
+  <div class="ledger">${bots.map(b=>`<div class="row"><div class="tk">${hn(b.h)}<span class="rule">${esc(BOTRULES[b.h])}</span></div><div class="num"><b>${money(b.c)} in</b><span class="${b.p>=0?"up":"down"}">${pct(b.p)}</span></div></div>`).join("")}</div></section>`;
 }
 function viewMe(){
   if(!ME){$("#view").innerHTML=`<p class="empty">Pick a name to get your $1,000 of play money. <button class="btn" style="margin-left:8px" onclick="need()">Start</button></p>`;return}
